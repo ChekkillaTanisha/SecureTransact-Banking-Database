@@ -1,103 +1,242 @@
-# 🏦 SecureTransact
+# 🏦 SecureTransact 2.0
+### Banking Compliance, Fraud Detection & Transaction Intelligence System
 
-### Banking Compliance & Transaction Monitoring Database
+SecureTransact 2.0 is an advanced SQL-based banking compliance and fraud intelligence system built using MySQL 8.0.
 
-A real-world SQL project that simulates a banking transaction monitoring system. The project demonstrates database design, compliance monitoring, transaction processing, auditing, reporting, and advanced SQL analytics using MySQL.
+The project simulates how financial institutions manage banking operations, monitor suspicious transactions, identify potential fraud patterns, assess transaction and account-level risk, and maintain investigation records.
+
+Unlike a basic banking database that only stores customer and transaction information, SecureTransact goes further by analyzing transaction behaviour, identifying suspicious activities, generating explainable risk scores, tracing multi-hop fund flows, and supporting structured fraud investigations.
+
+The project demonstrates practical database design, advanced SQL programming, fraud monitoring logic, data integrity, auditing, and analytical reporting.
+
+---
 
 ## 📌 Project Overview
 
-SecureTransact is a banking database system designed to simulate how financial institutions manage customer accounts, transactions, compliance monitoring, and audit logging.
+The main objective of SecureTransact 2.0 is to simulate a banking database that not only manages financial transactions but also helps identify transactions and accounts that may require further investigation.
 
-The project focuses on secure transaction management while demonstrating practical SQL concepts such as stored procedures, triggers, views, indexes, window functions, Common Table Expressions (CTEs), and analytical reporting.
+The system combines traditional banking operations with a rule-based fraud intelligence layer.
 
-It is designed as a portfolio project to showcase SQL database design and advanced querying skills for enterprise-level applications.
+It focuses on three major areas:
+
+- **Banking Operations:** Managing customers, accounts, branches, employees, and financial transactions.
+- **Fraud Intelligence:** Detecting suspicious transaction patterns, analysing account behaviour, tracing fund movements, and calculating risk scores.
+- **Investigation Management:** Creating investigation cases, tracking their status, maintaining activity history, and monitoring investigation priorities.
+
+All fraud detection and risk assessment mechanisms are rule-based SQL implementations. They provide investigation signals and do not independently confirm fraudulent activity.
+
+---
 
 ## ✨ Key Features
 
+### 1. Core Banking Management
 - Customer Management with KYC details
-- Multi-branch Banking Database Design
+- Multi-Branch Banking Database Design
 - Account Creation and Balance Management
-- Secure Fund Transfer using Stored Procedures
 - Deposit and Withdrawal Operations
+- Secure Fund Transfers using Stored Procedures
+- Beneficiary Management
+- Multi-Currency Transaction Support
+- Customer Transaction History
+
+### 2. Compliance Monitoring & Auditing
 - Automatic Compliance Alerts for High-Value Transactions
 - Audit Logging using Database Triggers
-- Customer Transaction History Tracking
-- Branch-wise Customer and Account Management
+- Customer and Account Activity Tracking
+- Employee-Based Investigation Assignment
+- Transaction Monitoring and Reporting
+
+### 3. Fraud Detection & Intelligence
+- Fraud Intelligence Foundation
+- Realistic Fraud Scenario Simulation
+- Suspicious Transaction Pattern Detection
+- Multi-Hop Fund Flow Tracing
+- Behavioural Anomaly Detection
+- Transaction Risk Scoring Engine
+- Explainable Risk Assessment
+- Account-Level Fraud Intelligence and Risk Profiling
+
+### 4. Fraud Investigation & Case Management
+- Automatic Creation of Investigation Cases for High-Risk Transactions
+- Investigation Case Status Tracking
+- Investigator Assignment
+- Investigation Findings and Resolution Records
+- Case Activity History and Audit Trail
+- Investigation Priority and SLA Monitoring
+- Fraud and False-Positive Outcome Tracking
+
+### 5. Advanced SQL Analytics
+- Customer and Account Analysis
 - High-Value Transaction Monitoring
-- Executive Reporting using SQL Views
-- Performance Optimization using Indexes
-- Advanced SQL Analytics using Window Functions
-- Common Table Expressions (CTEs) for Business Analysis
-- Ranking, Running Totals, and Trend Analysis
+- Ranking and Running Totals
+- Branch-Wise Reporting
+- Transaction Risk Distribution
+- Account-Level Risk Aggregation
+- Fraud Indicator Analysis
+- Investigation Workload Reporting
+
+---
 
 ## 🛠 Technologies Used
 
-| Category        | Technology                  |
-|-----------------|-----------------------------|
-| Database        | MySQL 8.0                   |
-| Language        | SQL                         |
-| IDE             | MySQL Workbench             |
+| Category | Technology |
+|---|---|
+| Database | MySQL 8.0 |
+| Query Language | SQL |
 | Database Design | Relational Database (RDBMS) |
-| Version Control | Git & GitHub                |
-| Documentation   | Markdown (README)           |
+| IDE | MySQL Workbench |
+| Version Control | Git & GitHub |
+| Documentation | Markdown |
 
 ---
 
-## 💡 SQL Concepts Demonstrated
+## 💡 SQL & DBMS Concepts Demonstrated
 
-- Database Design & Normalization
-- Primary Keys & Foreign Keys
-- Constraints (UNIQUE, CHECK, NOT NULL)
-- Joins (INNER JOIN)
-- Aggregate Functions
-- GROUP BY & HAVING
-- Views
-- Stored Procedures
-- Triggers
-- Indexes
-- Transactions (COMMIT)
-- Window Functions
-- Common Table Expressions (CTEs)
-- Ranking Functions (`RANK()`, `DENSE_RANK()`, `ROW_NUMBER()`)
-- Analytical Functions (`LAG()`, `LEAD()`, `SUM() OVER()`)
+| Concept | Application |
+|---|---|
+| Database Design & Normalization | Organizing banking and fraud-related data into related tables |
+| Primary Keys & Foreign Keys | Maintaining relationships and data integrity |
+| Constraints | UNIQUE, CHECK, NOT NULL, DEFAULT |
+| Joins | Combining customer, account, transaction, and fraud records |
+| Self Joins | Analysing relationships between transaction accounts |
+| Aggregate Functions | Calculating transaction counts, averages, and risk totals |
+| GROUP BY & HAVING | Grouping and filtering analytical results |
+| Subqueries | Retrieving latest assessments and filtering suspicious records |
+| Common Table Expressions (CTEs) | Simplifying complex analytical queries |
+| Window Functions | Ranking, running totals, and transaction analysis |
+| Stored Procedures | Managing fund transfers and banking operations |
+| Triggers | Automating compliance alerts and audit logging |
+| Views | Creating reusable reports |
+| Indexes | Improving query performance |
+| Transactions | Maintaining atomic banking operations using COMMIT and ROLLBACK |
+| Temporary Tables | Storing intermediate fraud analysis results |
+| JSON Functions | Maintaining explainable risk assessment details |
+| UNION ALL | Combining sender and receiver transaction exposure |
+| CASE Statements | Implementing fraud severity and risk classification |
+| INFORMATION_SCHEMA | Inspecting database structure and metadata |
 
 ---
 
-# 🗄 Database Schema
+## 🗄 Database Schema
 
-The SecureTransact database is designed using relational database principles and consists of **12 interconnected tables**. Each table represents a core banking entity and is linked using primary and foreign key relationships to maintain data integrity.
+The project begins with **12 core banking tables**, representing the main banking entities.
+
+Additional tables support fraud intelligence, transaction risk assessments, account risk history, and investigation case management.
+
+### Core Banking Tables
 
 | Table | Purpose |
-|-------|---------|
-| **branches** | Stores information about bank branches located in different cities and countries. |
-| **employees** | Maintains employee records responsible for banking operations and compliance investigations. |
-| **customers** | Stores customer personal information, KYC status, and contact details. |
-| **account_types** | Defines different account categories such as Savings, Current, Salary, and Fixed Deposit. |
-| **currencies** | Stores supported currencies for domestic and international transactions. |
-| **accounts** | Maintains customer bank accounts, balances, account status, and branch information. |
-| **beneficiaries** | Stores beneficiary details for fund transfers. |
-| **transaction_types** | Defines different transaction modes such as UPI, NEFT, RTGS, IMPS, SWIFT, etc. |
-| **transactions** | Records every financial transaction performed between accounts. |
-| **compliance_alerts** | Automatically stores alerts generated for suspicious or high-value transactions. |
-| **investigations** | Tracks compliance investigations assigned to employees. |
-| **audit_logs** | Maintains audit records of important database activities for traceability. |
+|---|---|
+| branches | Stores information about bank branches in different cities and countries. |
+| employees | Maintains employee records responsible for banking operations and investigations. |
+| customers | Stores customer information, KYC status, and contact details. |
+| account_types | Defines account categories such as Savings and Current. |
+| currencies | Stores supported transaction currencies. |
+| accounts | Maintains customer accounts, balances, branch information, and account status. |
+| beneficiaries | Stores beneficiary details for fund transfers. |
+| transaction_types | Defines transaction modes such as UPI, NEFT, RTGS, IMPS, and SWIFT. |
+| transactions | Records financial transactions between accounts. |
+| compliance_alerts | Stores alerts generated for suspicious or high-value transactions. |
+| investigations | Tracks compliance investigations assigned to employees. |
+| audit_logs | Maintains records of important database activities. |
+
+### Fraud Intelligence & Investigation Tables
+
+The extended fraud intelligence layer introduces additional tables, including:
+
+| Table | Purpose |
+|---|---|
+| fraud_detection_runs | Tracks individual fraud detection and risk assessment executions. |
+| fraud_indicators | Stores suspicious activity indicators generated by detection rules. |
+| transaction_risk_assessments | Stores transaction-level risk scores and their explanations. |
+| account_risk_history | Maintains historical account-level risk assessments. |
+| fraud_cases | Stores investigation cases created from high-risk transaction assessments. |
+| fraud_case_activity | Maintains a chronological history of investigation activities. |
+
+Additional supporting tables are used for fraud intelligence configuration and detection modules.
 
 ---
 
-## 🔗 Entity Relationship
+## 🔗 Entity Relationships
 
-The database follows a normalized relational structure where:
+The database follows relational database principles using primary keys and foreign keys.
+
+The main relationships include:
 
 - One customer can own multiple bank accounts.
-- Each account belongs to one branch.
+- Each account belongs to a particular branch and account type.
 - Each transaction is associated with a sender account and a receiver account.
-- High-value transactions automatically generate compliance alerts.
-- Compliance alerts can be assigned to employees for investigation.
-- Audit logs maintain records of important database activities for accountability.
+- Each transaction is associated with a transaction type and currency.
+- High-value transactions can automatically generate compliance alerts.
+- Compliance investigations can be assigned to employees.
+- Fraud indicators are linked to the transactions they identify.
+- One transaction can have multiple historical risk assessments.
+- Account risk history maintains risk snapshots for individual accounts.
+- Fraud cases are linked to their source transaction and risk assessment.
+- Each fraud case can have multiple activity history records.
+
+These relationships help maintain consistency and allow information to be retrieved across different modules.
 
 ---
 
-# 📂 Project Structure
+## 🔍 Fraud Detection & Risk Intelligence
+
+One of the major components of SecureTransact 2.0 is its fraud intelligence layer.
+
+Instead of simply checking individual transactions, the system analyses multiple indicators to identify potentially suspicious behaviour.
+
+### 1. Fraud Scenario Simulation
+Introduces realistic sample scenarios to test the fraud detection modules, including suspicious transaction patterns.
+
+### 2. Multi-Hop Fund Flow Tracing
+Tracks the movement of funds across multiple accounts to identify possible layering and pass-through patterns.
+
+### 3. Behavioural Anomaly Detection
+Compares recent transaction activity with historical customer transaction behaviour to identify unusual amounts and patterns.
+
+### 4. Transaction Risk Scoring
+Combines different fraud indicators into an explainable risk score between 0 and 100.
+
+The scoring engine uses severity-based weights:
+
+| Severity | Points |
+|---|---:|
+| CRITICAL | 35 |
+| HIGH | 25 |
+| MEDIUM | 15 |
+| LOW | 8 |
+
+Additional distinct fraud rules contribute corroboration points, and the final score is capped at 100.
+
+### 5. Fraud Investigation Case Management
+Automatically creates investigation cases for transactions with high or critical risk scores.
+
+It supports:
+- Case assignment
+- Investigation status updates
+- Findings and resolution notes
+- Case activity history
+- Investigation priority tracking
+- SLA monitoring
+
+### 6. Account-Level Risk Profiling
+Combines transaction risk assessments and fraud indicators to calculate an overall account-level risk score.
+
+It considers:
+- Number of assessed transactions
+- Average transaction risk
+- Maximum transaction risk
+- High and critical transactions
+- Fraud indicator counts
+- Distinct fraud detection rules
+
+The system maintains historical account risk snapshots for further analysis.
+
+**Note:** All fraud scoring mechanisms are rule-based and designed for demonstration and investigation prioritization. A high risk score is not proof of fraud.
+
+---
+
+## 📂 Project Structure
 
 ```text
 SecureTransact/
@@ -117,192 +256,151 @@ SecureTransact/
 │   ├── 08_indexes.sql
 │   ├── 09_reports.sql
 │   ├── 10_test_queries.sql
-│   └── 11_advanced_sql_queries.sql
+│   ├── 11_advanced_sql_queries.sql
+│   │
+│   ├── 12_fraud_intelligence_foundation.sql
+│   ├── 13_fraud_scenario_simulation.sql
+│   ├── 14_*.sql
+│   ├── 15_*.sql
+│   ├── 16_*.sql
+│   ├── 17_*.sql
+│   ├── 18_transaction_risk_scoring.sql
+│   ├── 19_fraud_case_management.sql
+│   └── 20_account_risk_profiling.sql
 │
 └── docs/
     ├── er-diagram.png
-    ├── 01_database_tables.png
-    ├── 02_customer_count.png
-    ├── 03_account_count.png
-    ├── 04_transaction_count.png
-    ├── 05_compliance_alert_count.png
-    ├── 06_customer_data.png
-    ├── 07_account_data.png
-    ├── 08_high_value_transactions.png
-    ├── 09_customer_account_summary.png
-    ├── 10_balance_check_procedure.png
-    ├── 11_transfer_funds_procedure.png
-    ├── 12_freeze_account_procedure.png
-    ├── 13_transaction_history_procedure.png
-    ├── 14_executive_dashboard.png
-    ├── 15_high_risk_alerts.png
-    └── ...
+    ├── database-tables.png
+    ├── transaction-reports/
+    ├── stored-procedures/
+    ├── compliance-alerts/
+    ├── fraud-detection/
+    ├── risk-assessments/
+    └── investigation-reports/
 ```
 
----
+*The filenames shown with wildcards are placeholders for the corresponding detection modules. Use the actual filenames present in the repository.*
 
 ---
 
-# 🚀 How to Run
+## 🚀 How to Run the Project
 
-## Prerequisites
+### Prerequisites
 
-Before running this project, ensure the following software is installed:
+Before running the project, ensure the following software is installed:
 
-- MySQL Server 8.0 or later
+- MySQL Server 8.0+
 - MySQL Workbench
 - Git (optional, for cloning the repository)
-
----
-
-## Installation Steps
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/<your-username>/SecureTransact.git
+git clone https://github.com/ChekkillaTanisha/SecureTransact-Banking-Database.git
 ```
-
-Or download the ZIP file and extract it.
-
----
 
 ### 2. Open MySQL Workbench
 
-Connect to your local MySQL server.
-
----
+Connect to your local MySQL Server.
 
 ### 3. Execute SQL Scripts in Order
 
-Run the SQL files sequentially:
+Execute the SQL files sequentially, starting with the original banking database scripts.
 
-1. `01_create_database.sql`
-2. `02_create_tables.sql`
-3. `03_insert_master_data.sql`
-4. `04_insert_sample_data.sql`
-5. `05_views.sql`
-6. `06_stored_procedures.sql`
-7. `07_triggers.sql`
-8. `08_indexes.sql`
-9. `09_reports.sql`
-10. `10_test_queries.sql`
-11. `11_advanced_sql_queries.sql`
+**Core Banking Setup:**
+1. Database creation
+2. Table creation
+3. Master data insertion
+4. Sample data insertion
+5. Views
+6. Stored procedures
+7. Triggers
+8. Indexes
+9. Reports
+10. Test queries
+11. Advanced SQL queries
 
-> **Note:** Execute the files in the above order to avoid dependency issues.
+**Fraud Intelligence Setup:**
 
----
+Execute Files 12–20 in their intended order.
+
+These modules depend on the original banking schema, sample data, and previously created fraud intelligence tables.
+
+Important: Some modules use session variables and temporary tables. Execute the complete script in the same MySQL session where required. Do not run dependent sections independently without creating their prerequisite tables.
 
 ### 4. Verify Database Creation
-
-Run the following SQL commands:
 
 ```sql
 USE secure_transact_db;
 
 SHOW TABLES;
 
-SELECT COUNT(*) AS total_customers FROM customers;
+SELECT COUNT(*) AS total_customers
+FROM customers;
 
-SELECT COUNT(*) AS total_accounts FROM accounts;
+SELECT COUNT(*) AS total_accounts
+FROM accounts;
 
-SELECT COUNT(*) AS total_transactions FROM transactions;
+SELECT COUNT(*) AS total_transactions
+FROM transactions;
+
+SELECT *
+FROM transaction_risk_assessments;
+
+SELECT *
+FROM account_risk_history;
+
+SELECT *
+FROM fraud_cases;
 ```
 
-If all scripts execute successfully, the database will contain:
-
-- 12 relational tables
-- Sample banking data
-- SQL Views
-- Stored Procedures
-- Triggers
-- Indexes
-- Advanced SQL Queries
+If the scripts execute successfully, you can explore the banking operations, fraud indicators, risk assessments, and investigation records.
 
 ---
 
-# 📸 Project Screenshots
+## 📊 Project Highlights
 
-The following screenshots demonstrate the successful implementation and execution of the project.
-
-## Entity Relationship Diagram
-
-![ER Diagram](docs/er-diagram.png)
-
----
-
-## Database Tables
-
-![Database Tables](docs/01_database_tables.png)
-
----
-
-## High Value Transactions
-
-![High Value Transactions](docs/05_high_value_transactions.png)
+| Module | What It Demonstrates |
+|---|---|
+| Banking Database | Relational database design and normalization |
+| Transaction Processing | Stored procedures and transaction management |
+| Compliance Monitoring | Automated alerts and triggers |
+| Audit Management | Database auditing and traceability |
+| Fraud Detection | Rule-based suspicious activity detection |
+| Fund Flow Analysis | Multi-hop transaction tracing |
+| Behavioural Analysis | Historical transaction comparison |
+| Risk Scoring | Explainable transaction risk assessment |
+| Case Management | Investigation workflow and activity history |
+| Account Risk Profiling | Aggregated account-level risk analysis |
 
 ---
 
-## Customer Account Summary
+## 🚀 Future Enhancements
 
-![Customer Account Summary](docs/06_customer_account_summary.png)
+Although SecureTransact 2.0 demonstrates several banking and fraud intelligence concepts, it can be extended further.
 
----
+Possible improvements include:
 
-## Transfer Funds using Stored Procedure
-
-![Transfer Funds](docs/07_transfer_funds.png)
-
----
-
-## Executive Dashboard
-
-![Executive Dashboard](docs/09_executive_dashboard.png)
-
----
-
-# 📊 Advanced SQL Features
-
-This project demonstrates several advanced SQL concepts commonly used in enterprise banking systems.
-
-| Feature | Description |
-|---------|-------------|
-| Window Functions | Used `RANK()` and `SUM() OVER()` for customer ranking and running transaction totals. |
-| Common Table Expressions (CTEs) | Simplified complex analytical queries for high-value customers. |
-| Views | Created reusable views such as `high_value_transactions` and `customer_account_summary`. |
-| Stored Procedures | Implemented reusable procedures for fund transfers, account balance checks, account freezing, and transaction history. |
-| Triggers | Automatically generated compliance alerts and audit logs based on business rules. |
-| Indexes | Improved query performance on frequently searched columns. |
-| Transactions | Ensured atomic fund transfers using `START TRANSACTION` and `COMMIT`. |
-| Constraints | Used `PRIMARY KEY`, `FOREIGN KEY`, `CHECK`, `UNIQUE`, and `NOT NULL` constraints to maintain data integrity. |
-
----
-
-# 🚀 Future Enhancements
-
-The current version demonstrates core banking operations and compliance monitoring. Future enhancements may include:
-
-- Role-Based Access Control (RBAC) for different employee roles.
-- Loan Management System.
-- Credit Card Management Module.
-- Customer Login and Authentication.
-- Real-time Fraud Detection using Machine Learning.
+- Machine Learning-based fraud detection.
+- Real-time transaction monitoring.
+- Role-Based Access Control (RBAC).
 - Interactive dashboards using Power BI or Tableau.
-- Database integration with a Java, Python, or Web application.
-- Automated email/SMS notifications for banking transactions.
-- Multi-currency exchange rate management.
-- REST API integration for online banking services.
+- Integration with a Java, Python, or web application.
+- REST API integration for banking operations.
+- Automated email and SMS notifications.
+- More advanced multi-currency exchange rate handling.
+- Historical fraud pattern analysis using larger datasets.
+- Automated model evaluation using confirmed investigation outcomes.
 
 ---
 
-# 👩‍💻 Author
+## 👩‍💻 Author
 
 **Tanisha Chekkilla**
 
 B.Tech in Computer Science and Technology  
 Usha Mittal Institute of Technology, Mumbai
 
+---
 
-## ⭐ Support
-
-If you found this project helpful, consider giving it a ⭐ on GitHub.
+⭐ If you find this project interesting, consider giving the repository a star!
