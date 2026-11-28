@@ -1,4 +1,4 @@
-# 🏦 SecureTransact 2.0
+# 🏦 SecureTransact
 ### Banking Compliance, Fraud Detection & Transaction Intelligence System
 
 SecureTransact 2.0 is an advanced SQL-based banking compliance and fraud intelligence system built using MySQL 8.0.
